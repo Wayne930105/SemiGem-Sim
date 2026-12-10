@@ -5,6 +5,8 @@
 **半導體設備狀態機與 SECS/GEM 通訊模擬平台**
 *SEMI E30 GEM · E5 SECS-II · E37 HSMS — Equipment & Host Simulator in the Browser*
 
+**🔗 線上 Demo：<https://semigem-sim.onrender.com>**　<sub>（Render 免費方案，閒置後首次開啟約需 30–60 秒喚醒）</sub>
+
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-asyncio-009688?logo=fastapi&logoColor=white)
 ![Vue](https://img.shields.io/badge/Vue-3%20%2B%20TypeScript-42b883?logo=vuedotjs&logoColor=white)
@@ -415,7 +417,7 @@ cd backend
 
 | 平台 | 作法 |
 |---|---|
-| Render | New Web Service → 選此 Repo → Runtime 選 Docker（自動讀取 `$PORT`） |
+| Render | Repo 內附 `render.yaml` Blueprint：[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Wayne930105/SemiGem-Sim)（Docker、免費方案、健康檢查 `/api/health`） |
 | Fly.io | `fly launch`（偵測 Dockerfile）→ `fly deploy` |
 | Hugging Face Spaces | 建立 Docker Space，`app_port: 8000` |
 
