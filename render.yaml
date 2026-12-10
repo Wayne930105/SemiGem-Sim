@@ -1,0 +1,13 @@
+# Render Blueprint：https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: semigem-sim
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: SEMIGEM_MAX_SESSIONS
+        value: "30"
