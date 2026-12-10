@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --color-base: #070b14;
+  --color-panel: #0c1322;
+  --color-panel2: #101a2d;
+  --color-edge: #1c2940;
+  --color-edge2: #2a3b58;
+  --color-ink: #d7e1f0;
+  --color-dim: #7f90ab;
+  --color-mute: #4d5d78;
+  --color-accent: #22d3ee;
+  --color-he: #60a5fa;      /* Host -> Equipment */
+  --color-eh: #34d399;      /* Equipment -> Host */
+  --color-alarm: #f87171;
+  --color-warn: #fbbf24;
+  --color-ctrl: #a78bfa;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "Consolas", ui-monospace, monospace;
+  --font-sans: "Inter", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+
+html, body, #app { height: 100%; }
+body {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(1200px 600px at 50% -200px, #0f1d36 0%, transparent 70%),
+    linear-gradient(#070b14, #070b14);
+}
+
+/* 面板 */
+.panel {
+  background: linear-gradient(180deg, rgba(16, 26, 45, .92), rgba(12, 19, 34, .92));
+  border: 1px solid var(--color-edge);
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .3), 0 8px 24px -12px rgba(0, 0, 0, .6);
+}
+.panel-title {
+  display: flex; align-items: center; gap: .5rem;
+  font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--color-dim);
+  padding: .55rem .75rem; border-bottom: 1px solid var(--color-edge);
+}
+.panel-title::before {
+  content: ""; width: 3px; height: 12px; border-radius: 2px; background: var(--color-accent);
+  box-shadow: 0 0 8px var(--color-accent);
+}
+
+/* 按鈕 */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
+  font-size: 12px; font-weight: 600; line-height: 1;
+  padding: .45rem .6rem; border-radius: 6px;
+  border: 1px solid var(--color-edge2); background: #13203a; color: var(--color-ink);
+  transition: all .12s ease; cursor: pointer; white-space: nowrap;
+}
+.btn:hover:not(:disabled) { border-color: var(--color-accent); color: #fff; box-shadow: 0 0 0 1px rgba(34, 211, 238, .25) inset; }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.btn-sf { font-family: var(--font-mono); color: var(--color-he); }
+.btn-danger { border-color: #5b2330; background: #2a1119; color: #fecaca; }
+.btn-danger:hover:not(:disabled) { border-color: var(--color-alarm) !important; box-shadow: 0 0 12px -2px rgba(248, 113, 113, .5) !important; }
+.btn-on { border-color: var(--color-alarm); background: #4a1520; color: #fff; box-shadow: 0 0 14px -3px rgba(248, 113, 113, .7); }
+.btn-ok { border-color: #1d5144; background: #0f2a25; color: #a7f3d0; }
+
+.field {
+  font-family: var(--font-mono); font-size: 12px;
+  background: #0a1120; border: 1px solid var(--color-edge2); border-radius: 6px;
+  padding: .35rem .5rem; color: var(--color-ink); outline: none; width: 100%;
+}
+.field:focus { border-color: var(--color-accent); }
+
+.lbl { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--color-mute); font-weight: 600; }
+.mono { font-family: var(--font-mono); }
+
+/* 卷軸 */
+.scroll { overflow: auto; scrollbar-width: thin; scrollbar-color: #26364f transparent; }
+.scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.scroll::-webkit-scrollbar-thumb { background: #26364f; border-radius: 4px; }
+
+/* 指示燈 */
+.lamp { width: 9px; height: 9px; border-radius: 9999px; background: #263248; display: inline-block; flex: none; }
+.lamp-on-g { background: var(--color-eh); box-shadow: 0 0 8px var(--color-eh); }
+.lamp-on-r { background: var(--color-alarm); box-shadow: 0 0 8px var(--color-alarm); animation: blink 1s steps(2) infinite; }
+.lamp-on-a { background: var(--color-warn); box-shadow: 0 0 8px var(--color-warn); }
+.lamp-on-c { background: var(--color-accent); box-shadow: 0 0 8px var(--color-accent); }
+@keyframes blink { 50% { opacity: .35; } }
+
+@keyframes flashIn { from { background: rgba(34, 211, 238, .25); } to { background: transparent; } }
+.flash { animation: flashIn 1.2s ease-out; }
+
+table.grid-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+table.grid-table th { text-align: left; font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--color-mute); padding: .35rem .5rem; border-bottom: 1px solid var(--color-edge); position: sticky; top: 0; background: #0e1729; }
+table.grid-table td { padding: .3rem .5rem; border-bottom: 1px solid rgba(28, 41, 64, .6); }
