@@ -19,6 +19,10 @@ SemiGem-Sim 把一台「虛擬蝕刻機台」與一套「虛擬 EAP/MES Host」�
 
 > 本專案是半導體設備軟體工程師求職作品集。重點不在畫面，而在 **狀態機嚴謹度、SEMI 標準還原度、Interlock 防呆邏輯與非同步併發安全**。
 
+![劇本 04：過溫警報與 Interlock 復歸](docs/demo-overtemp-interlock.gif)
+
+<sub>▲ 劇本 04 實機錄製：生產中注入加熱器 SSR 短路 → S5F1 ALID 1001 上報、Process 進入 ALARM、Heater Interlock 開路 → Host 再下 START 被 HCACK=2 拒絕 → 立即 Alarm Reset 被攔截（446°C 尚未降至 420°C 安全值）→ 冷卻後復歸成功、回到 IDLE。</sub>
+
 ---
 
 ## 目錄
