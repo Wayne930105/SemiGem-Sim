@@ -5,3 +5,8 @@ __pycache__/
 node_modules/
 frontend/dist/
 .claude/settings.local.json
+bin/
+obj/
+*.user
+.vs/
+TestResults/

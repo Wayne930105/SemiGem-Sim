@@ -13,6 +13,8 @@
 ![Tailwind](https://img.shields.io/badge/Tailwind-v4-38BDF8?logo=tailwindcss&logoColor=white)
 ![ECharts](https://img.shields.io/badge/ECharts-5-AA344D)
 ![Tests](https://img.shields.io/badge/pytest-17%20passed-brightgreen)
+![.NET](https://img.shields.io/badge/.NET%2010-C%23%20core-512BD4?logo=dotnet&logoColor=white)
+![xUnit](https://img.shields.io/badge/xUnit-78%20passed-brightgreen)
 
 </div>
 
@@ -38,6 +40,7 @@ SemiGem-Sim 把一台「虛擬蝕刻機台」與一套「虛擬 EAP/MES Host」�
 - [GEM 資料字典](#gem-資料字典)
 - [併發安全設計 (Async-safety)](#併發安全設計-async-safety)
 - [技術亮點](#技術亮點)
+- [C# / .NET 核心函式庫](#c--net-核心函式庫)
 - [專案目錄結構](#專案目錄結構)
 - [測試](#測試)
 - [部署](#部署)
@@ -347,6 +350,28 @@ sequenceDiagram
 
 ---
 
+## C# / .NET 核心函式庫
+
+設備端軟體在業界多以 C# / .NET 開發，因此協定核心另外提供一份 **C# 實作**（`dotnet/`），與 Python 版**逐位元組相容**：
+
+| 模組 | 檔案 | 內容 |
+|---|---|---|
+| SEMI E5 | `Secs/SecsItem.cs` | 不可變 Item：14 種 Format 編解碼（`BinaryPrimitives` Big-Endian）、1~3 byte 長度欄位、巢狀深度與惡意長度防護、SML 輸出 |
+| | `Secs/SecsMessage.cs` | `record`：S/F/W-bit/SystemBytes、`Reply()` 保留 System Bytes、`Abort()` 產生 SxF0 |
+| | `Secs/SmlParser.cs` | SML 文字解析（`GeneratedRegex`），支援 `0x` / `0b` / `0o` 數值與範圍檢查 |
+| SEMI E37 | `Hsms/HsmsCodec.cs` | 10-byte Header、Data / Control Frame、`TryReadFrame` 從 TCP 位元組流重組訊框 |
+| SEMI E30 | `Gem/StateMachine.cs` | 泛型表驅動狀態機 `StateMachine<TState, TTrigger>`：非法轉移攔截、階層路徑、`Transitioned` 事件、執行緒安全 |
+| | `Gem/GemStateModels.cs` | Communication / Control / Process 三套模型，轉移表與 Python 版一一對應 |
+
+**跨語言 Golden Test**：`backend/tools/gen_golden_vectors.py` 以 Python 編碼器產生測試向量（SML + HSMS Frame Hex），C# 測試驗證「解碼 → 再編碼位元組一致」「SML 輸出一致」「解析 Python 的 SML 得到相同位元組」，確保兩套實作可以互通。
+
+```bash
+cd dotnet
+dotnet test        # 78 passed（含 37 項跨語言 Golden Test、64 執行緒併發 Fire 測試）
+```
+
+---
+
 ## 專案目錄結構
 
 ```
@@ -373,6 +398,7 @@ FabEquip-GEM-Sim/
 │   │   │   └── scenarios.py         #   5 個一鍵演示劇本
 │   │   └── sim/session.py           # 每條 WS 連線一個 Session（Link + Equipment + Host）
 │   ├── tests/                       # pytest：Codec、狀態機、整合流程
+│   ├── tools/gen_golden_vectors.py  # 產生給 C# 測試用的跨語言測試向量
 │   ├── requirements.txt
 │   └── requirements-dev.txt
 ├── frontend/
@@ -390,6 +416,9 @@ FabEquip-GEM-Sim/
 │   │       ├── PacketAnalyzer.vue   # 封包分析器 + Event/Interlock Log + 匯出
 │   │       └── SmlTree.vue          # SECS-II 樹狀欄位解析
 │   └── vite.config.ts
+├── dotnet/                          # C# / .NET 10 協定核心（與 Python 版位元組相容）
+│   ├── src/SemiGem.Core/            #   Secs/（E5 Codec、SML）、Hsms/（E37 Frame）、Gem/（E30 狀態機）
+│   └── tests/SemiGem.Core.Tests/    #   xUnit：Codec、Parser、HSMS、狀態機、跨語言 Golden Test
 ├── Dockerfile                       # 多階段建置：Node build → Python runtime
 └── README.md
 ```
@@ -408,6 +437,17 @@ cd backend
 | `test_secs.py` | Item 巢狀編解碼、Format Byte / 長度欄位、截斷資料、HSMS Frame、SML Parser 正反例 |
 | `test_state_machines.py` | 三個狀態模型的合法/非法轉移、ReportManager 的 Atomic 驗證與連帶解除連結 |
 | `test_gem_flow.py` | 以加速時鐘跑完整流程：OFF-LINE 回 SxF0、ONLACK=1、HCACK 0/1/2/3/4、S6F11 內容、過溫 → Reset 攔截 → 復歸、斷線重連、S9F5 |
+
+```bash
+cd dotnet
+dotnet test                            # 78 passed
+```
+
+| 測試檔 | 涵蓋 |
+|---|---|
+| `GoldenVectorTests.cs` | 以 Python 產生的 11 則訊息 + 4 則 Control Message 驗證 C# 位元組 / SML 完全一致 |
+| `SecsItemTests.cs` | 長度欄位 1/2/3 bytes、Big-Endian、7 種畸形資料、巢狀深度上限、SML Parser 正反例、TCP 串流重組 |
+| `StateMachineTests.cs` | 三套模型合法/非法轉移、ALARM 鎖定 START、各執行狀態皆可 ABORT、事件與歷史、64 執行緒同時 Start 只成功一次 |
 
 ---
 

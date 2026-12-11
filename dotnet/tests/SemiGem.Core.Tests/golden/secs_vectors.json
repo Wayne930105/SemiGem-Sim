@@ -1,0 +1,162 @@
+{
+  "messages": [
+    {
+      "name": "S1F1 Are You There (no body)",
+      "sml": "S1F1 W.",
+      "frameHex": "0000000A00008101000000010001",
+      "bodyHex": "",
+      "stream": 1,
+      "function": 1,
+      "wbit": true,
+      "systemBytes": 65537,
+      "deviceId": 0,
+      "smlLossless": true
+    },
+    {
+      "name": "S1F13 Establish Comm",
+      "sml": "S1F13 W\n  <L [0]>\n.",
+      "frameHex": "0000000C0000810D0000800000010100",
+      "bodyHex": "0100",
+      "stream": 1,
+      "function": 13,
+      "wbit": true,
+      "systemBytes": 2147483649,
+      "deviceId": 0,
+      "smlLossless": true
+    },
+    {
+      "name": "S1F14 COMMACK=0 + MDLN/SOFTREV",
+      "sml": "S1F14\n  <L [2]\n    <B 0x00>\n    <L [2]\n      <A \"SGS-ETCH300\">\n      <A \"1.0.0\">\n    >\n  >\n.",
+      "frameHex": "000000250000010E00008000000101022101000102410B5347532D455443483330304105312E302E30",
+      "bodyHex": "01022101000102410B5347532D455443483330304105312E302E30",
+      "stream": 1,
+      "function": 14,
+      "wbit": false,
+      "systemBytes": 2147483649,
+      "deviceId": 0,
+      "smlLossless": true
+    },
+    {
+      "name": "S2F41 PP-SELECT with CPNAME/CPVAL",
+      "sml": "S2F41 W\n  <L [2]\n    <A \"PP-SELECT\">\n    <L [1]\n      <L [2]\n        <A \"PPID\">\n        <A \"ETCH_OXIDE_01\">\n      >\n    >\n  >\n.",
+      "frameHex": "00000030000082290000000100020102410950502D53454C45435401010102410450504944410D455443485F4F584944455F3031",
+      "bodyHex": "0102410950502D53454C45435401010102410450504944410D455443485F4F584944455F3031",
+      "stream": 2,
+      "function": 41,
+      "wbit": true,
+      "systemBytes": 65538,
+      "deviceId": 0,
+      "smlLossless": true
+    },
+    {
+      "name": "S2F42 HCACK=2",
+      "sml": "S2F42\n  <L [2]\n    <B 0x02>\n    <L [0]>\n  >\n.",
+      "frameHex": "000000110000022A00000001000201022101020100",
+      "bodyHex": "01022101020100",
+      "stream": 2,
+      "function": 42,
+      "wbit": false,
+      "systemBytes": 65538,
+      "deviceId": 0,
+      "smlLossless": true
+    },
+    {
+      "name": "S2F33 Define Report",
+      "sml": "S2F33 W\n  <L [2]\n    <U4 1>\n    <L [1]\n      <L [2]\n        <U4 10>\n        <L [3]\n          <U4 1004>\n          <U4 1005>\n          <U4 1006>\n        >\n      >\n    >\n  >\n.",
+      "frameHex": "00000030000082210000000100030102B1040000000101010102B1040000000A0103B104000003ECB104000003EDB104000003EE",
+      "bodyHex": "0102B1040000000101010102B1040000000A0103B104000003ECB104000003EDB104000003EE",
+      "stream": 2,
+      "function": 33,
+      "wbit": true,
+      "systemBytes": 65539,
+      "deviceId": 0,
+      "smlLossless": true
+    },
+    {
+      "name": "S5F1 Alarm Set ALID 1001",
+      "sml": "S5F1 W\n  <L [3]\n    <B 0x82>\n    <U4 1001>\n    <A \"Chamber Over-Temperature\">\n  >\n.",
+      "frameHex": "0000002F000085010000800000100103210182B104000003E941184368616D626572204F7665722D54656D7065726174757265",
+      "bodyHex": "0103210182B104000003E941184368616D626572204F7665722D54656D7065726174757265",
+      "stream": 5,
+      "function": 1,
+      "wbit": true,
+      "systemBytes": 2147483664,
+      "deviceId": 0,
+      "smlLossless": true
+    },
+    {
+      "name": "S6F11 Event Report with values",
+      "sml": "S6F11 W\n  <L [3]\n    <U4 7>\n    <U4 3005>\n    <L [1]\n      <L [2]\n        <U4 10>\n        <L [3]\n          <F4 351.25>\n          <F4 0.05>\n          <A \"ETCH_OXIDE_01\">\n        >\n      >\n    >\n  >\n.",
+      "frameHex": "0000003F0000860B0000800000110103B10400000007B10400000BBD01010102B1040000000A0103910443AFA00091043D4CCCCD410D455443485F4F584944455F3031",
+      "bodyHex": "0103B10400000007B10400000BBD01010102B1040000000A0103910443AFA00091043D4CCCCD410D455443485F4F584944455F3031",
+      "stream": 6,
+      "function": 11,
+      "wbit": true,
+      "systemBytes": 2147483665,
+      "deviceId": 0,
+      "smlLossless": true
+    },
+    {
+      "name": "All numeric formats",
+      "sml": "S9F99\n  <L [13]\n    <I1 -1 127>\n    <I2 -32768 1234>\n    <I4 -123456>\n    <I8 -9223372036854775808 42>\n    <U1 0 255>\n    <U2 65535>\n    <U8 18446744073709551615>\n    <F8 3.14159 -0.5>\n    <F4 1e-07>\n    <BOOLEAN TRUE FALSE>\n    <B [0]>\n    <U4 [0]>\n    <A \"\">\n  >\n.",
+      "frameHex": "0000006200010963000012345678010D6502FF7F6904800004D27104FFFE1DC061108000000000000000000000000000002AA50200FFA902FFFFA108FFFFFFFFFFFFFFFF8110400921FB54442D18BFE0000000000000910433D6BF95250201002100B1004100",
+      "bodyHex": "010D6502FF7F6904800004D27104FFFE1DC061108000000000000000000000000000002AA50200FFA902FFFFA108FFFFFFFFFFFFFFFF8110400921FB54442D18BFE0000000000000910433D6BF95250201002100B1004100",
+      "stream": 9,
+      "function": 99,
+      "wbit": false,
+      "systemBytes": 305419896,
+      "deviceId": 1,
+      "smlLossless": false
+    },
+    {
+      "name": "Two length bytes (A of 300 chars)",
+      "sml": "S10F3\n  <L [2]\n    <B 0x00>\n    <A \"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\">\n  >\n.",
+      "frameHex": "0000013E00000A03000000000099010221010042012C585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858",
+      "bodyHex": "010221010042012C585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858",
+      "stream": 10,
+      "function": 3,
+      "wbit": false,
+      "systemBytes": 153,
+      "deviceId": 0,
+      "smlLossless": true
+    },
+    {
+      "name": "Escaped string",
+      "sml": "S10F5\n  <A \"say \\\"hi\\\" \\\\ bye\">\n.",
+      "frameHex": "0000001A00000A0500000000009A410E7361792022686922205C20627965",
+      "bodyHex": "410E7361792022686922205C20627965",
+      "stream": 10,
+      "function": 5,
+      "wbit": false,
+      "systemBytes": 154,
+      "deviceId": 0,
+      "smlLossless": true
+    }
+  ],
+  "controls": [
+    {
+      "stype": 1,
+      "systemBytes": 65537,
+      "status": 0,
+      "frameHex": "0000000AFFFF0000000100010001"
+    },
+    {
+      "stype": 2,
+      "systemBytes": 65537,
+      "status": 0,
+      "frameHex": "0000000AFFFF0000000200010001"
+    },
+    {
+      "stype": 5,
+      "systemBytes": 65541,
+      "status": 0,
+      "frameHex": "0000000AFFFF0000000500010005"
+    },
+    {
+      "stype": 9,
+      "systemBytes": 65545,
+      "status": 0,
+      "frameHex": "0000000AFFFF0000000900010009"
+    }
+  ]
+}
