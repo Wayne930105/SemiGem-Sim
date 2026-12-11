@@ -12,9 +12,8 @@
 ![Vue](https://img.shields.io/badge/Vue-3%20%2B%20TypeScript-42b883?logo=vuedotjs&logoColor=white)
 ![Tailwind](https://img.shields.io/badge/Tailwind-v4-38BDF8?logo=tailwindcss&logoColor=white)
 ![ECharts](https://img.shields.io/badge/ECharts-5-AA344D)
-![Tests](https://img.shields.io/badge/pytest-17%20passed-brightgreen)
+[![CI](https://github.com/Wayne930105/SemiGem-Sim/actions/workflows/ci.yml/badge.svg)](https://github.com/Wayne930105/SemiGem-Sim/actions/workflows/ci.yml)
 ![.NET](https://img.shields.io/badge/.NET%2010-C%23%20core-512BD4?logo=dotnet&logoColor=white)
-![xUnit](https://img.shields.io/badge/xUnit-78%20passed-brightgreen)
 
 </div>
 
